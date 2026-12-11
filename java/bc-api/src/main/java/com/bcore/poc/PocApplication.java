@@ -37,6 +37,13 @@ public class PocApplication extends SpringBootServletInitializer{
 		String now = (new SimpleDateFormat("dd/MM/yyyy HH:mm:ss")).format(new Date());
 		info.setDate(now);
 
+		info.setMethod(request.getMethod());
+		info.setRequestURL(request.getRequestURL().toString());
+		info.setQueryString(request.getQueryString());
+		info.setProtocol(request.getProtocol());
+		info.setScheme(request.getScheme());
+		info.setHeaders(headers.toSingleValueMap());
+
 		System.out.println(info.toString());
 
 		return info;

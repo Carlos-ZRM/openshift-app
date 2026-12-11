@@ -1,5 +1,7 @@
 package com.bcore.poc;
 
+import java.util.Map;
+
 public class GetInfo {
 
     
@@ -16,6 +18,26 @@ public class GetInfo {
     private int ServerPort;
 
     private String Date;
+
+    private String Method;
+    private String RequestURL;
+    private String QueryString;
+    private String Protocol;
+    private String Scheme;
+    private Map<String, String> Headers;
+
+    public String getMethod() { return Method; }
+    public void setMethod(String method) { this.Method = method; }
+    public String getRequestURL() { return RequestURL; }
+    public void setRequestURL(String requestURL) { this.RequestURL = requestURL; }
+    public String getQueryString() { return QueryString; }
+    public void setQueryString(String queryString) { this.QueryString = queryString; }
+    public String getProtocol() { return Protocol; }
+    public void setProtocol(String protocol) { this.Protocol = protocol; }
+    public String getScheme() { return Scheme; }
+    public void setScheme(String scheme) { this.Scheme = scheme; }
+    public Map<String, String> getHeaders() { return Headers; }
+    public void setHeaders(Map<String, String> headers) { this.Headers = headers; }
 
 
     public String getLocalAddr() {
@@ -76,7 +98,9 @@ public class GetInfo {
     public String toString() {
         return "{Date:" + Date + ", LocalAddr:" + LocalAddr + ", LocalName:" + LocalName + ", LocalPort:"
                 + LocalPort + ", RemoteAddr:" + RemoteAddr + ", RemoteName:" + RemoteName + ", RemotePort:" + RemotePort
-                + ", ServerName:" + ServerName + ", ServerPort:" + ServerPort + "}";
+                + ", ServerName:" + ServerName + ", ServerPort:" + ServerPort
+                + ", Method:" + Method + ", RequestURL:" + RequestURL + ", QueryString:" + QueryString
+                + ", Protocol:" + Protocol + ", Scheme:" + Scheme + ", Headers:" + Headers + "}";
     }
 
 }
